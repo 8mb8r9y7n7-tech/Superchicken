@@ -1,0 +1,504 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import logo from "@/assets/IMG_2546.jpeg.asset.json";
+import storefront from "@/assets/IMG_2551.gif.asset.json";
+import bucketSpread from "@/assets/IMG_2552.jpeg.asset.json";
+import sandwichHero from "@/assets/IMG_2553.jpeg.asset.json";
+import bbqSandwich from "@/assets/IMG_2544.jpeg.asset.json";
+import spicySandwich from "@/assets/IMG_2543.jpeg.asset.json";
+import menuBoard from "@/assets/IMG_2540.jpeg.asset.json";
+
+const PHONE = "+1 (647) 829-2789";
+const PHONE_HREF = "tel:+16478292789";
+const ADDRESS = "23-1170 Burnhamthorpe Rd W, Mississauga, ON L5C 4E6";
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("Super Chicken 23-1170 Burnhamthorpe Rd W Mississauga ON L5C 4E6");
+const MAP_EMBED =
+  "https://www.google.com/maps?q=" +
+  encodeURIComponent("23-1170 Burnhamthorpe Rd W Mississauga ON L5C 4E6") +
+  "&output=embed";
+
+const TITLE = "Super Chicken Mississauga — Best Fried Chicken in the GTA";
+const DESCRIPTION =
+  "Magic Fried Chicken, hand-battered and fried to order in Mississauga. Spicy sandwiches, juicy wings, combo board deals. Call ahead: (647) 829-2789.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { property: "og:image", content: `https://lovable.dev${storefront.url}` },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `https://lovable.dev${storefront.url}` },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Restaurant",
+          name: "Super Chicken",
+          servesCuisine: "Fried Chicken",
+          telephone: "+16478292789",
+          priceRange: "$$",
+          image: [sandwichHero.url, bucketSpread.url],
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "23-1170 Burnhamthorpe Rd W",
+            addressLocality: "Mississauga",
+            addressRegion: "ON",
+            postalCode: "L5C 4E6",
+            addressCountry: "CA",
+          },
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+              opens: "11:00",
+              closes: "00:00",
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Friday", "Saturday"],
+              opens: "11:00",
+              closes: "01:00",
+            },
+          ],
+        }),
+      },
+    ],
+  }),
+  component: Home,
+});
+
+const marqueeItems = [
+  "BEST CHICKEN IN MISSISSAUGA",
+  "TENDER & JUICY EVERY TIME",
+  "CALL AHEAD — IT'S WORTH IT",
+  "HAND-BATTERED, FRIED TO ORDER",
+];
+
+const menu = [
+  {
+    name: "Spicy Chicken Leg Sandwich",
+    desc: "The one reviewers say to get first — crispy, juicy, and genuinely spicy.",
+    tag: "SPICY",
+    price: "$8.99",
+    img: spicySandwich.url,
+  },
+  {
+    name: "Original Crispy Leg Sandwich",
+    desc: "Same crunch, none of the heat — built for the finger-lickin' original crowd.",
+    tag: "MILD",
+    price: "$8.99",
+    img: sandwichHero.url,
+  },
+  {
+    name: "Magic Fried Chicken",
+    desc: "The bucket everyone compares to KFC, Mary Brown's and Popeyes — then keeps ordering anyway.",
+    tag: "2 / 4 / 8 PC",
+    price: "from $7.99",
+    img: bucketSpread.url,
+  },
+  {
+    name: "Spicy Chicken Wings",
+    desc: '"Really juicy," per the reviews — the wings people order two rounds of.',
+    tag: "SPICY",
+    price: "$3.99",
+    img: bbqSandwich.url,
+  },
+  {
+    name: "Pepper Crispy Chicken",
+    desc: "A saltier, peppery cut for the table that can't agree on one flavor.",
+    tag: "SPICY",
+    price: "$8.49",
+    img: bucketSpread.url,
+  },
+  {
+    name: "Hand-Cut Fries",
+    desc: "Small or medium, always fresh out of the fryer — the reliable side order.",
+    tag: "CLASSIC",
+    price: "$2.99+",
+    img: bbqSandwich.url,
+  },
+];
+
+const combos = [
+  { letter: "A", cal: "935–965 CAL", price: "$13.59" },
+  { letter: "B", cal: "745–775 CAL", price: "$13.59" },
+  { letter: "C", cal: "1590–1620 CAL", price: "$18.59" },
+  { letter: "D", cal: "935–965 CAL", price: "$18.59" },
+  { letter: "E", cal: "1465–1495 CAL", price: "$22.59" },
+  { letter: "F", cal: "1720–1750 CAL", price: "$25.99" },
+  { letter: "G", cal: "2260–2290 CAL", price: "$34.59" },
+  { letter: "H", cal: "2495–2525 CAL", price: "$38.59" },
+];
+
+const straightTalk = [
+  {
+    n: "01",
+    on: "On the wait",
+    head: "It's made to order. That takes time.",
+    body: "Nothing sits under a heat lamp. Fresh oil, fresh batter, every order — which is why reviewers tell us to call ahead so it's ready when they walk in.",
+  },
+  {
+    n: "02",
+    on: "On the price",
+    head: "You're paying for the crunch.",
+    body: "We cost a bit more than the other guys. Regulars who've tried the rest tell us it's the one place they keep coming back to anyway.",
+  },
+  {
+    n: "03",
+    on: "On the heat (the room, not the chicken)",
+    head: "Summers get warm in here.",
+    body: "It's a small kitchen doing big flavor. We hear you — and we appreciate every regular who sticks around for the chicken anyway.",
+  },
+];
+
+const reviews = [
+  {
+    stars: 5,
+    text: "When I said Jollibee was the best chicken I lied. This is the place with the best chicken actually — absolutely THE BEST in Mississauga.",
+  },
+  {
+    stars: 4,
+    text: "The food tastes great. Had the spicy chicken sandwich which is really amazing, and the spicy wings were really juicy.",
+  },
+  {
+    stars: 5,
+    text: "Pretty good compared to KFC, Mary Brown's and Popeyes. A bit of wait, but worth it. We'll keep going back for fried chicken.",
+  },
+  {
+    stars: 5,
+    text: "Tender and juicy. Tim Hortons next door, plenty of parking. Best to call and order ahead so you don't wait too long.",
+  },
+];
+
+function Stars({ n }: { n: number }) {
+  return (
+    <div className="text-brand-red tracking-widest" aria-label={`${n} out of 5 stars`}>
+      {"★".repeat(n)}
+      <span className="text-muted-foreground">{"☆".repeat(5 - n)}</span>
+    </div>
+  );
+}
+
+function Home() {
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="sticky top-0 z-50 border-b-2 border-foreground bg-brand-yellow">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
+          <a href="#top" className="flex items-center gap-2">
+            <img
+              src={logo.url}
+              alt="Super Chicken logo"
+              className="h-10 w-10 rounded-full border-2 border-foreground object-cover"
+            />
+            <span className="font-display text-2xl uppercase">Super Chicken</span>
+          </a>
+          <nav className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest">
+            <a href="#menu" className="hidden hover:text-brand-red sm:inline">
+              Menu
+            </a>
+            <a href="#visit" className="hidden hover:text-brand-red sm:inline">
+              Visit
+            </a>
+            <a
+              href={PHONE_HREF}
+              className="rounded-md border-2 border-foreground bg-brand-red px-3 py-2 text-primary-foreground shadow-[3px_3px_0_var(--brand-ink)]"
+            >
+              Call
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="top">
+        {/* Intro / storefront */}
+        <section className="border-b-2 border-foreground bg-brand-ink">
+          <img
+            src={storefront.url}
+            alt="Super Chicken storefront in Mississauga, Ontario"
+            className="mx-auto max-h-[62vh] w-full object-cover"
+          />
+        </section>
+
+        {/* Hero */}
+        <section className="border-b-2 border-foreground bg-brand-cream">
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[1.15fr_1fr] md:items-center md:py-16">
+            <div>
+              <p className="eyebrow text-brand-red">Fried Fresh · Mississauga, ON</p>
+              <h1 className="display-xl mt-3">
+                The best fried chicken
+                <br />
+                <span className="text-brand-red">in Mississauga.</span>
+                <br />
+                Hands down.
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+                Magic Fried Chicken, hand-battered and fried to order — the crispy, juicy standard
+                every other chicken shop in Mississauga gets measured against. Regulars call it. We
+                fry it.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href="#menu"
+                  className="rounded-md border-2 border-foreground bg-brand-red px-6 py-3 font-display text-xl uppercase text-primary-foreground shadow-[5px_5px_0_var(--brand-ink)] transition-transform hover:-translate-y-0.5"
+                >
+                  See the menu
+                </a>
+                <a
+                  href={MAPS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-md border-2 border-foreground bg-brand-yellow px-6 py-3 font-display text-xl uppercase shadow-[5px_5px_0_var(--brand-ink)] transition-transform hover:-translate-y-0.5"
+                >
+                  Get directions
+                </a>
+              </div>
+            </div>
+            <img
+              src={sandwichHero.url}
+              alt="Crispy fried chicken sandwich on a brioche bun"
+              className="panel w-full object-cover md:aspect-4/3"
+            />
+          </div>
+
+          <div className="mx-auto grid max-w-6xl gap-4 px-4 pb-12 sm:grid-cols-3">
+            {[
+              { k: "#1", v: "Chicken in the GTA, per regulars" },
+              { k: "4×", v: "Visits and counting, per reviewers" },
+              { k: "100%", v: "Made to order — worth the wait" },
+            ].map((s) => (
+              <div key={s.k} className="panel p-5">
+                <div className="font-display text-5xl text-brand-red">{s.k}</div>
+                <p className="mt-1 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                  {s.v}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Marquee */}
+        <section className="overflow-hidden border-b-2 border-foreground bg-brand-red py-3">
+          <p className="mb-1 px-4 text-center text-xs font-bold uppercase tracking-[0.3em] text-primary-foreground">
+            🔥 Spicy since day one
+          </p>
+          <div className="marquee-track">
+            {[...marqueeItems, ...marqueeItems].map((t, i) => (
+              <span
+                key={i}
+                className="px-6 font-display text-3xl uppercase text-primary-foreground"
+              >
+                {t} <span className="text-brand-yellow">✦</span>
+              </span>
+            ))}
+          </div>
+        </section>
+
+        {/* Menu */}
+        <section id="menu" className="border-b-2 border-foreground py-14">
+          <div className="mx-auto max-w-6xl px-4">
+            <p className="eyebrow text-brand-red">Fan favorites</p>
+            <h2 className="mt-2 text-5xl uppercase sm:text-6xl">What everyone orders</h2>
+            <p className="mt-4 max-w-2xl text-muted-foreground">
+              The lineup that built the reputation — the sandwich reviewers rave about, the wings
+              that keep people coming back, and the bucket that started the debate about who really
+              makes the best chicken in the city.
+            </p>
+
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {menu.map((m) => (
+                <article key={m.name} className="panel overflow-hidden">
+                  <img
+                    src={m.img}
+                    alt={m.name}
+                    loading="lazy"
+                    className="h-44 w-full border-b-2 border-foreground object-cover"
+                  />
+                  <div className="p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-2xl uppercase">{m.name}</h3>
+                      <span className="shrink-0 font-display text-2xl text-brand-red">
+                        {m.price}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-sm text-muted-foreground">{m.desc}</p>
+                    <span className="mt-3 inline-block rounded border-2 border-foreground bg-brand-yellow px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-widest">
+                      {m.tag}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Combos */}
+        <section className="border-b-2 border-foreground bg-brand-yellow py-14">
+          <div className="mx-auto max-w-6xl px-4">
+            <p className="eyebrow text-brand-red">Combo board</p>
+            <h2 className="mt-2 text-5xl uppercase sm:text-6xl">Grab a letter, not a headache</h2>
+            <p className="mt-4 max-w-2xl text-foreground/80">
+              Every combo comes with a drink and fries — pick a letter off the board like a regular.
+              Great for sharing, better for not deciding.
+            </p>
+
+            <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {combos.map((c) => (
+                  <div key={c.letter} className="panel p-4 text-center">
+                    <div className="font-display text-5xl text-brand-red">{c.letter}</div>
+                    <div className="mt-1 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground">
+                      {c.cal}
+                    </div>
+                    <div className="mt-2 font-display text-2xl">{c.price}</div>
+                  </div>
+                ))}
+              </div>
+              <figure className="panel overflow-hidden bg-card">
+                <img
+                  src={menuBoard.url}
+                  alt="Super Chicken printed menu board with combos A through H"
+                  loading="lazy"
+                  className="w-full object-contain"
+                />
+                <figcaption className="border-t-2 border-foreground p-3 text-xs font-bold uppercase tracking-widest">
+                  The in-store board — call {PHONE} to order any letter
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        {/* Straight talk */}
+        <section className="border-b-2 border-foreground py-14">
+          <div className="mx-auto max-w-6xl px-4">
+            <p className="eyebrow text-brand-red">Straight talk</p>
+            <h2 className="mt-2 text-5xl uppercase sm:text-6xl">Yeah, we know</h2>
+            <p className="mt-4 text-muted-foreground">
+              Our regulars are honest with us, so we'll be honest with you.
+            </p>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {straightTalk.map((s) => (
+                <div key={s.n} className="panel p-5">
+                  <p className="eyebrow text-brand-red">
+                    {s.n} — {s.on}
+                  </p>
+                  <h3 className="mt-2 text-2xl uppercase">{s.head}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Reviews */}
+        <section className="border-b-2 border-foreground bg-brand-cream py-14">
+          <div className="mx-auto max-w-6xl px-4">
+            <p className="eyebrow text-brand-red">Word on the street</p>
+            <h2 className="mt-2 text-5xl uppercase sm:text-6xl">Straight off the corkboard</h2>
+            <p className="mt-4 text-muted-foreground">
+              Real words from real regulars — typos, honesty, and all.
+            </p>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              {reviews.map((r) => (
+                <blockquote key={r.text} className="panel p-5">
+                  <Stars n={r.stars} />
+                  <p className="mt-3 text-lg leading-snug">“{r.text}”</p>
+                  <footer className="mt-3 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                    — Google review
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Visit */}
+        <section id="visit" className="border-b-2 border-foreground py-14">
+          <div className="mx-auto max-w-6xl px-4">
+            <p className="eyebrow text-brand-red">Come hungry</p>
+            <h2 className="mt-2 text-5xl uppercase sm:text-6xl">Find us in Mississauga</h2>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              <div className="panel p-5">
+                <p className="eyebrow text-brand-red">Location</p>
+                <p className="mt-2 font-semibold">{ADDRESS}</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Right next to Tim Hortons, with plenty of parking.
+                </p>
+              </div>
+              <div className="panel p-5">
+                <p className="eyebrow text-brand-red">Hours</p>
+                <p className="mt-2 font-semibold">Sun – Thu: 11:00 AM – 12:00 AM</p>
+                <p className="font-semibold">Fri – Sat: 11:00 AM – 1:00 AM</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Open daily — give us a call before you head over.
+                </p>
+              </div>
+              <div className="panel p-5">
+                <p className="eyebrow text-brand-red">Order ahead</p>
+                <a href={PHONE_HREF} className="mt-2 block font-display text-3xl text-brand-red">
+                  {PHONE}
+                </a>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Fresh means it takes a few minutes — call in your order and skip the wait.
+                </p>
+              </div>
+            </div>
+
+            <div className="panel mt-6 overflow-hidden">
+              <iframe
+                title="Map to Super Chicken Mississauga"
+                src={MAP_EMBED}
+                loading="lazy"
+                className="h-80 w-full border-0"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="border-b-2 border-foreground bg-brand-red py-16 text-center">
+          <div className="mx-auto max-w-3xl px-4">
+            <h2 className="display-xl text-primary-foreground">Hungry yet?</h2>
+            <p className="mt-4 text-primary-foreground/90">
+              The chicken that regulars call the best in the city is a phone call away. Order ahead,
+              skip the line, eat it hot.
+            </p>
+            <a
+              href={PHONE_HREF}
+              className="mt-7 inline-block rounded-md border-2 border-foreground bg-brand-yellow px-7 py-4 font-display text-2xl uppercase shadow-[6px_6px_0_var(--brand-ink)] transition-transform hover:-translate-y-0.5"
+            >
+              Call to order ahead
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-brand-ink py-10 text-center">
+        <img
+          src={logo.url}
+          alt="Super Chicken logo"
+          className="mx-auto h-16 w-16 rounded-full border-2 border-brand-yellow object-cover"
+        />
+        <p className="mt-3 font-display text-3xl uppercase text-brand-yellow">Super Chicken</p>
+        <p className="mt-2 text-xs uppercase tracking-widest text-brand-cream/70">
+          © 2026 Super Chicken Mississauga · Magic Fried Chicken, made to order
+        </p>
+        <p className="mt-2 text-xs uppercase tracking-widest text-brand-cream/70">
+          {ADDRESS} · {PHONE}
+        </p>
+      </footer>
+    </div>
+  );
+}
+
